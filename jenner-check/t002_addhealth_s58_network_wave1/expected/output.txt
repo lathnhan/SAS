@@ -1,0 +1,58 @@
+                                                   The Jenner System             17:56 Thursday, December 24, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                Table of long4 by long5
+
+                                          long4     long5
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |      0 |      5 |      5
+                                                   |   0.00 |  18.52 |  18.52
+                                                   |   0.00 | 100.00 |
+                                                   |   0.00 |  35.71 |
+                                          ---------+--------+--------+
+                                                 1 |     13 |      9 |     22
+                                                   |  48.15 |  33.33 |  81.48
+                                                   |  59.09 |  40.91 |
+                                                   | 100.00 |  64.29 |
+                                          ---------+--------+--------+
+                                          Total          13       14       27
+                                                      48.15    51.85   100.00
+
+                                                   The Jenner System             17:56 Thursday, December 24, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               long3    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                   0          12       54.55            12        54.55
+                                   1          10       45.45            22       100.00
+
+                                                 Frequency Missing = 5
+                                                   The Jenner System             17:56 Thursday, December 24, 2026     3
+
+                                                   The FREQ Procedure
+
+                                               Table of longarc by long8
+
+                                          longarc     long8
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 1 |     88 |      3 |     91
+                                                   |  96.70 |   3.30 | 100.00
+                                                   |  96.70 |   3.30 |
+                                                   | 100.00 | 100.00 |
+                                          ---------+--------+--------+
+                                          Total          88        3       91
+                                                      96.70     3.30   100.00
+

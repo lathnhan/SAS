@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_addhealth_genmod_peer_pa",
+  "source_file": "AddHealth_saturated_sample.sas",
+  "source_blob_sha": "05efdadc33c40790fb8bbea052e015dce4b27b95",
+  "source_commit": "feccb63de6d5b14e071377d0ed6591a5a336dab7",
+  "notes": "School dummy array and GEE PROC GENMOD (log link, repeated subject) of wave-2 physical activity on peer and own wave-1 activity; mock 96-row w1w2att2."
+}

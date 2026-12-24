@@ -1,0 +1,317 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock of w1 (Add Health wave I): 20 students in school 058, up to 5 male and 5 female friend nominations; 2001/2002 are nominees outside the sample */
+5          data w1;
+6          input id scid w1mf_aid1-w1mf_aid5 w1ff_aid1-w1ff_aid5;
+7          label w1mf_aid1='W1 male friend 1' w1mf_aid2='W1 male friend 2' w1mf_aid3='W1 male friend 3' w1mf_aid4='W1 male friend 4' w1mf_aid5='W1 male friend 5' w1ff_aid1='W1 female friend 1' w1ff_aid2='W1 female friend 2' w1ff_aid3='W1 female friend 3' w1ff_aid4='W1 female friend 4' w1ff_aid5='W1 female friend 5';
+8          datalines;
+29         ;
+30         run;
+
+NOTE: The data set WORK.W1 has 20 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31         *wave 1;
+32         data friend1;set w1;keep id scid w1mf_aid1-w1mf_aid5 w1ff_aid1-w1ff_aid5;
+33         run;
+
+NOTE: There were 20 observations read from the data set WORK.W1.
+NOTE: The data set WORK.FRIEND1 has 20 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         data f1s58;set friend1;if scid=058 then output f1s58;run;
+
+NOTE: There were 20 observations read from the data set WORK.FRIEND1.
+NOTE: The data set WORK.F1S58 has 20 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36         data f1s58;set f1s58;drop scid;run;
+
+NOTE: There were 20 observations read from the data set WORK.F1S58.
+NOTE: The data set WORK.F1S58 has 20 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+37         proc transpose data=f1s58 out=f1s58long;by id;run;
+NOTE: The data set WORK.F1S58LONG has 200 observations and 4 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38         data f1s58long;set f1s58long;drop _label_ _name_;rename col1=alter;run;
+
+NOTE: There were 100 observations read from the data set WORK.F1S58LONG.
+NOTE: The data set WORK.F1S58LONG has 100 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+39         data f1s58long;set f1s58long;if alter ne .;run;
+
+NOTE: There were 100 observations read from the data set WORK.F1S58LONG.
+NOTE: The data set WORK.F1S58LONG has 91 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+40         data f1s58long2; set f1s58long; drop id; rename alter=XXXXXXXX;run;
+
+NOTE: There were 91 observations read from the data set WORK.F1S58LONG.
+NOTE: The data set WORK.F1S58LONG2 has 91 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41         proc sort data=f1s58long nodupkey out=f1s58long3;by id;run;
+NOTE: There were 91 observations read from the data set WORK.F1S58LONG.
+NOTE: 81 observations with duplicate key values were deleted.
+NOTE: The data set WORK.F1S58LONG3 has 10 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42         proc sort data=f1s58long2 nodupkey;by id;run;
+NOTE: There were 91 observations read from the data set WORK.F1S58LONG2.
+NOTE: 71 observations with duplicate key values were deleted.
+NOTE: The data set WORK.F1S58LONG2 has 20 observations and 1 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43         data f1s58long4;merge f1s58long2(in=long2x) f1s58long3(in=long3x);by id;long2=long2x;long3=long3x;run;
+
+NOTE: There were 20 observations read from the data set WORK.F1S58LONG2.
+NOTE: There were 10 observations read from the data set WORK.F1S58LONG3.
+NOTE: The data set WORK.F1S58LONG4 has 22 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+44         proc sort data=f1s58long4 nodupkey;by id;run;
+NOTE: There were 22 observations read from the data set WORK.F1S58LONG4.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.F1S58LONG4 has 22 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45         proc sort data=f1s58long4;by long3;run; *0s are alters who are not egos;
+NOTE: There were 22 observations read from the data set WORK.F1S58LONG4.
+NOTE: The data set WORK.F1S58LONG4 has 22 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         *exclude dyadic nominations in which alters are not egos;
+48
+49         data f1s58long5;set f1s58long4; if alter=XXXXXXXX; run;
+
+NOTE: There were 22 observations read from the data set WORK.F1S58LONG4.
+NOTE: The data set WORK.F1S58LONG5 has 12 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50         data f1s58long5;set f1s58long5;drop alter long2 long3;rename id=alter;run;
+
+NOTE: There were 12 observations read from the data set WORK.F1S58LONG5.
+NOTE: The data set WORK.F1S58LONG5 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         data f1s58long5;set f1s58long5;label alter='XXXXXXXX';run;
+
+NOTE: There were 12 observations read from the data set WORK.F1S58LONG5.
+NOTE: The data set WORK.F1S58LONG5 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         proc sort data=f1s58long4;by alter;run;
+NOTE: There were 22 observations read from the data set WORK.F1S58LONG4.
+NOTE: The data set WORK.F1S58LONG4 has 22 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54         proc sort data=f1s58long5;by alter;run;
+NOTE: There were 12 observations read from the data set WORK.F1S58LONG5.
+NOTE: The data set WORK.F1S58LONG5 has 12 observations and 1 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55         data f1s58long6;merge f1s58long4 (in=long4x) f1s58long5 (in=long5x);by alter;long4=long4x;long5=long5x;run;
+
+NOTE: There were 22 observations read from the data set WORK.F1S58LONG4.
+NOTE: There were 12 observations read from the data set WORK.F1S58LONG5.
+NOTE: The data set WORK.F1S58LONG6 has 27 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+56
+57         proc sort data=f1s58long6 nodupkey;by id alter;run;
+NOTE: There were 27 observations read from the data set WORK.F1S58LONG6.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.F1S58LONG6 has 27 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58
+59         data f1s58long6;set f1s58long6;if long4=1 and long5=1 then dropv=1;else dropv=0;run;
+
+NOTE: There were 27 observations read from the data set WORK.F1S58LONG6.
+NOTE: The data set WORK.F1S58LONG6 has 27 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+60         proc freq data=f1s58long6;table long4*long5;run;
+NOTE: There were 27 observations read from the data set WORK.F1S58LONG6.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61         proc freq data=f1s58long6;table long3;run;
+NOTE: There were 27 observations read from the data set WORK.F1S58LONG6.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62         data f1s58long7;set f1s58long6;if dropv=0;run;
+
+NOTE: There were 27 observations read from the data set WORK.F1S58LONG6.
+NOTE: The data set WORK.F1S58LONG7 has 18 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63         data f1s58long7;set f1s58long7;if alter ne .;run;
+
+NOTE: There were 18 observations read from the data set WORK.F1S58LONG7.
+NOTE: The data set WORK.F1S58LONG7 has 6 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+64         data f1s58long7;set f1s58long7;if id ne .;run;
+
+NOTE: There were 6 observations read from the data set WORK.F1S58LONG7.
+NOTE: The data set WORK.F1S58LONG7 has 1 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+65         proc sort data=f1s58long7;by id;run;
+NOTE: There were 1 observations read from the data set WORK.F1S58LONG7.
+NOTE: The data set WORK.F1S58LONG7 has 1 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67         *match with original dyadic nominations;
+68         proc sort data=f1s58long7 nodupkey out=f1s58long8;by alter;run;
+NOTE: There were 1 observations read from the data set WORK.F1S58LONG7.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.F1S58LONG8 has 1 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69         data f1s58long8;set f1s58long8;keep alter;run;
+
+NOTE: There were 1 observations read from the data set WORK.F1S58LONG8.
+NOTE: The data set WORK.F1S58LONG8 has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70         proc sort data=f1s58long;by alter;run;
+NOTE: There were 91 observations read from the data set WORK.F1S58LONG.
+NOTE: The data set WORK.F1S58LONG has 91 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71         data f1s58arc;merge f1s58long (in=longarcx) f1s58long8 (in=long8x);by alter;longarc=longarcx;long8=long8x;run;
+
+NOTE: There were 91 observations read from the data set WORK.F1S58LONG.
+NOTE: There were 1 observations read from the data set WORK.F1S58LONG8.
+NOTE: The data set WORK.F1S58ARC has 91 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+72         proc freq data=f1s58arc;table longarc*long8;run;
+NOTE: There were 91 observations read from the data set WORK.F1S58ARC.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73         data f1s58arc;set f1s58arc;if longarc=1 and long8=1;run;
+
+NOTE: There were 91 observations read from the data set WORK.F1S58ARC.
+NOTE: The data set WORK.F1S58ARC has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+74         proc sort data=f1s58arc nodupkey out=f1s58check;by id;run;
+NOTE: There were 3 observations read from the data set WORK.F1S58ARC.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.F1S58CHECK has 3 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75

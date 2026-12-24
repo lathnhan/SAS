@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-24T17:57:33.636243Z",
+  "_captured_run_id": "r_cc71f5c04ed94e648205282f6de4a534",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.W1 has 20 observations and 12 variables.",
+    "NOTE: The data set WORK.FRIEND1 has 20 observations and 12 variables.",
+    "NOTE: The data set WORK.F1S58 has 20 observations and 12 variables.",
+    "NOTE: The data set WORK.F1S58 has 20 observations and 11 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_grouphomes_tracker_compare",
+  "source_file": "GroupHomes_data_management.sas",
+  "source_blob_sha": "56d176fa52a9bae5d43691af7b6b62b5db59193a",
+  "source_commit": "feccb63de6d5b14e071377d0ed6591a5a336dab7",
+  "notes": "Race/TFA chi-square, ANOVA/GLM by license level and age t-tests from the tracker comparison; mock 40-row temp replaces the tracker library."
+}

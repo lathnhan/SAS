@@ -1,0 +1,336 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock of analysis.data0511: 24 facilities with the variables this excerpt reads */
+5          data data0511;
+6          input questionnaire gi_factype gi_eco gi_servicetype FI_InsurancePay FI_OOPPay FI_Project13Recal FI_TotalSpendRecal SV_RestrainP PL_Policy1 PL_Policy2 SV_Inpatient13 SV_ExamTreatTimes SV_PttTreat13 SV_CareTreatFact13;
+7          datalines;
+32         ;
+33         run;
+
+NOTE: The data set WORK.DATA0511 has 24 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         *Create a variable showing level of facility and routine follow-up community care;
+36         data data0511;set data0511;
+37         if gi_factype in (1, 2) then FacilityLevel = 1;
+38         if gi_factype in (3, 4, 5, 6, 7, 8) then FacilityLevel = 2;
+39         if gi_factype in (9, 10) then FacilityLevel = 3;
+40         if gi_factype = 11 then FacilityLevel = 4;
+41         if gi_factype in (12, 13) then FacilityLevel =5;
+42         label FacilityLevel = 'Facility Level';
+43         ;run;
+
+NOTE: There were 24 observations read from the data set WORK.DATA0511.
+NOTE: The data set WORK.DATA0511 has 24 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+44
+45         proc format;
+46         value questz 1='National Psychiatric Hospital, National Institute of Mental Health, Provincial Psychiatric Hospital, and Mental Health Station'
+47         2 = 'Provincial General Hospital with Mental Health Ward'
+48         3 = 'Provincial Social Disease Protection and Control Center with Mental Health Ward'
+49         4 = 'District Health Center, General Hospital'
+50         5 = 'Commune Health Station'
+51         6 = 'Mental Health Day treatment Hospital'
+52         7 = 'Social Protection Center for People with Mental Disorders or mixed center under social sector';
+53         value faclevelz 1='National level'
+54         2 = 'Provincial level'
+55         3 = 'District level'
+56         4 = 'Commune level'
+57         5 = 'Social services sector';
+58         value	GI_Ecoz	1='Red river delta'
+59         2='Northern midlands and mountain areas'
+60         3='North Central and Central coastal areas'
+61         4= 'Central Highlands'
+62         5='South East'
+63         6='Mekong river delta';
+64         value	GI_Managez	1='Ministry of Health'
+65         2='Department of Health'
+66         3='District Health Centre'
+67         4='Ministry of Labour, Invalids and Social Affairs'
+68         5='Department of Labour, Invalids and Social Affairs'
+69         6='Other';
+70         value	GI_FacTypez	1='National Psychiatric Hospital'
+71         2='National Institute of Mental Health'
+72         3='Provincial Psychiatric Hospital'
+73         4='Provincial Mental Health Station'
+74         5='Mental Health Day treatment Hospital'
+75         6='Provincial General Hospital with Mental Health Ward'
+76         7='Provincial Social Disease Protection and Control Centre with Mental Health Ward'
+77         8='Provincial Preventive Medicine with Mental Health Ward'
+78         9='District Health Centre'
+79         10='District Hospital'
+80         11='Commune Health Station'
+81         12='Social Protection Centre'
+82         13='Nursing and Rehabilitation Centre for PWMD'
+83         99='Other';
+84         value	GI_ServiceTypez
+85         1='In-patient' 2='Out-patient' 3='Both'
+86         4='Diagnosis and referral' 5='No services' 6='Supervision and management' 99='Others';
+87         value	GI_Clientsz
+88         		1='People with mental disorders only' 2='People with mental disorders and others';
+89         value	GI_IntegrateFacz	1='Independent' 2='Integrated';
+90         value	PL_PsyMedz	1='Yes' 2='No' 3='There is no essential medicines list in the facility' 99='Others';
+91         value	FI_InsurancePayz	1='No mental disorder is covered by social insurance schemes'
+92         2='Only (some) severe mental disorders are covered by social insurance schemes'
+93         3='All severe and some mild mental disorders are covered'
+94         4='All mental disorders are covered'
+95         5='All mental disorders and all mental health problems of clinical concern are covered'
+96         98='Unknown'	  ;
+97         value 	SV_ExamTreatFreqz	1='Daily' 2='Weekly' 3='Bi-weekly' 99='Others'  ;
+98         value	SV_ExamTreatDeptz	1='Mental health dept/ward' 2='Out-patient dept/ward' 3='General internal dept/ward' 99='Other' ;
+99         value	SV_RestrainPz	1='Over 20% of patients' 2=' 11-20% of patients' 3='6-10% of patients' 4='2-5% of patients' 5='0-1% of patients' 98='Unknown' 	 ;
+100        value	SV_PsyTherapyPz	1='None (0%)' 2='A few (1 - 20%)' 3='Some (21 - 50%)' 4='The majority (51 - 80%)' 5='All or almost all (81 - 100%)' 98='Unknown' 	  ;
+101        value	SV_Antipsychoticz	1='Always' 2='Sometimes' 3='None'  ;
+102        value	SV_Anxiolyticz	1='Always' 2='Sometimes' 3='None'	   ;
+103        value	SV_Antidepressantz	1='Always' 2='Sometimes' 3='None'	   ;
+104        value	SV_MoodStablez	1='Always' 2='Sometimes' 3='None'	   ;
+105        value	SV_Antiepilepticz	1='Always' 2='Sometimes' 3='None'	   ;
+106        value	SV_RuralUsez	1='Substantially over-represented in their use of services'
+107        2='Roughly equally represented in their use of services'
+108        3='Substantially under-represented in their use of services'
+109        98='NA'	  ;
+110        value	SV_MinorUsez	1='Substantially over-represented in their use of services'
+111        2='Roughly equally represented in their use of services'
+112        3='Substantially under-represented in their use of services'
+113        98='NA'	   ;
+114        value	SV_Privatez	1='Great difference' 2='No difference' 98='Unknown'	   ;
+115        value	SV_PrivateWaitz	1='Great difference' 2='No difference' 98='Unknown'	   ;
+116        value	SV_PrivateExamz	1='Great difference' 2='No difference' 98='Unknown'	   ;
+117        value	SV_PrivateBedz	1='Great difference' 2='No difference' 98='Unknown'	   ;
+118        value	PR_Prescribez	1='Not allowed'
+119        2='Primary health care doctors are allowed to prescribe but with restrictions'
+120        3='Primary health care doctors are allowed to prescribe without restrictions'
+121        4='NA';
+122        value	HR_PsyDeptInChargez	1='Psychiatrist'
+123        2='Non-specialized in psychiatry doctor'
+124        3='Doctor Assisstant'
+125        4='Nurse'
+126        99='Other'	  ;
+127        value	HR_AbroadPz	1='none (0%)'
+128        2='A few (1 - 20%)'
+129        3='Some (21 - 50%)'
+130        4='The majority (51 - 80%)'
+131        5='All or almost all (81 - 100%)'
+132        98='Unknown' 	  ;
+133        value	CE_SchoolActivityz	1='No primary and secondary schools (0%)'
+134        2='A few primary and secondary schools (1%-20%)'
+135        3='Some primary and secondary schools (21%-50%)'
+136        4='Many primary and secondary schools (51%-80%)'
+137        5='All or almost all primary and secondary schools (81%-100%)'
+138        98='Unknown';
+139        value	CE_PoliceEducationz	1='No police officers (0%)'
+140        2='Few police officers (1%-20%)'
+141        3='Some police officers (21%-50%)'
+142        4='Many police officers (51%-80%)'
+143        5='All or almost all police officers (81%-100%)'
+144        98='Unknown'	  ;
+145        value	CE_JudgeEducationz	1='No judges and lawyers (0%)'
+146        2='Few judges and lawyers (1%-20%)'
+147        3='Some judges and lawyers (21%-50%)'
+148        4='Many judges and lawyers (51%-80%)'
+149        5='All or almost all judges and lawyers (81%-100%)'
+150        98='Unknown'	  ;
+151        value	CE_PrisonPsychosisz	1='Less than 2%'
+152        2='2-5 %'
+153        3='6-10%'
+154        4='11-15%'
+155        5='Greater than 15%'
+156        98='Unknown' 	  ;
+157        value	CE_PrisonRetardz	1='Less than 2%'
+158        2='2-5 %'
+159        3='6-10%'
+160        4='11-15%'
+161        5='Greater than 15%'
+162        98='Unknown' 	  ;
+163        value	CE_PrisonTreatz	1='No prisons (0%)'
+164         2='A few prisons (1 - 20%)'
+165         3='Some prisons (21 - 50%)'
+166        4='Majority of prisons (51 - 80%)'
+167        5='All or almost all prisons (81 - 100%)'
+168        98='Unknown'	  ;
+169        value	MR_ReportGov13z	1='No report'
+170        2='Mental health data was published in a report without comments on the data'
+171        3='Mental health data was published in a report with comments on the data'
+172        98='Unknown'	  ;
+173        value others
+174        1='Yes'
+175        2='No'
+176        98='Unknown';
+177        run;
+NOTE: Format QUESTZ has been output.
+NOTE: Format FACLEVELZ has been output.
+NOTE: Format GI_ECOZ has been output.
+NOTE: Format GI_MANAGEZ has been output.
+NOTE: Format GI_FACTYPEZ has been output.
+NOTE: Format GI_SERVICETYPEZ has been output.
+NOTE: Format GI_CLIENTSZ has been output.
+NOTE: Format GI_INTEGRATEFACZ has been output.
+NOTE: Format PL_PSYMEDZ has been output.
+NOTE: Format FI_INSURANCEPAYZ has been output.
+NOTE: Format SV_EXAMTREATFREQZ has been output.
+NOTE: Format SV_EXAMTREATDEPTZ has been output.
+NOTE: Format SV_RESTRAINPZ has been output.
+NOTE: Format SV_PSYTHERAPYPZ has been output.
+NOTE: Format SV_ANTIPSYCHOTICZ has been output.
+NOTE: Format SV_ANXIOLYTICZ has been output.
+NOTE: Format SV_ANTIDEPRESSANTZ has been output.
+NOTE: Format SV_MOODSTABLEZ has been output.
+NOTE: Format SV_ANTIEPILEPTICZ has been output.
+NOTE: Format SV_RURALUSEZ has been output.
+NOTE: Format SV_MINORUSEZ has been output.
+NOTE: Format SV_PRIVATEZ has been output.
+NOTE: Format SV_PRIVATEWAITZ has been output.
+NOTE: Format SV_PRIVATEEXAMZ has been output.
+NOTE: Format SV_PRIVATEBEDZ has been output.
+NOTE: Format PR_PRESCRIBEZ has been output.
+NOTE: Format HR_PSYDEPTINCHARGEZ has been output.
+NOTE: Format HR_ABROADPZ has been output.
+NOTE: Format CE_SCHOOLACTIVITYZ has been output.
+NOTE: Format CE_POLICEEDUCATIONZ has been output.
+NOTE: Format CE_JUDGEEDUCATIONZ has been output.
+NOTE: Format CE_PRISONPSYCHOSISZ has been output.
+NOTE: Format CE_PRISONRETARDZ has been output.
+NOTE: Format CE_PRISONTREATZ has been output.
+NOTE: Format MR_REPORTGOV13Z has been output.
+NOTE: Format OTHERS has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+178
+179        data data0511;set data0511;format
+180        GI_Eco	GI_Ecoz.
+181        GI_FacType	GI_FacTypez.
+182        GI_ServiceType	GI_ServiceTypez.
+183        FacilityLevel faclevelz.
+184        FI_InsurancePay	FI_InsurancePayz.
+185        SV_RestrainP	SV_RestrainPz.
+186        PL_Policy1 PL_Policy2 others.;
+187        run;
+
+NOTE: There were 24 observations read from the data set WORK.DATA0511.
+NOTE: The data set WORK.DATA0511 has 24 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+188
+189        proc freq data=data0511;table
+190        (PL_Policy1 PL_Policy2)*facilitylevel
+191        ;run;
+NOTE: There were 24 observations read from the data set WORK.DATA0511.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+192
+193        **Finance variables**;
+194
+195        *Budget for Community Mental Health Project;
+196        proc means data=data0511 n mean min p25 median p75 max;where facilitylevel=2;
+197        var FI_Project13Recal;run;
+NOTE: There were 9 observations read from the data set WORK.DATA0511.
+      WHERE facilitylevel=2;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+198
+199        *Health care spending in mental health hospitals. Note: the template only indicates mental health hospitals, but there are other facilities also asked for this information.;
+200        proc means data=data0511 n mean min p25 median p75 max;where gi_factype = 3;
+201        var FI_TotalSpendRecal;run;
+NOTE: There were 3 observations read from the data set WORK.DATA0511.
+      WHERE gi_factype=3;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+202
+203        proc freq data=data0511 ;
+204        table FI_InsurancePay*facilitylevel;run;
+NOTE: There were 24 observations read from the data set WORK.DATA0511.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+205
+206        *Number of patients paying out of pocket;
+207        proc means data=data0511 n mean min p25 median p75 max;
+208        class facilitylevel;var FI_OOPPay;run;
+NOTE: There were 24 observations read from the data set WORK.DATA0511.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+209        proc means data=data0511 n mean min p25 median p75 max;
+210        var FI_OOPPay;run;
+NOTE: There were 24 observations read from the data set WORK.DATA0511.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+211
+212        *Percentage of people having to pay OOP among total patients;
+213        data data0511;set data0511;
+214        FI_OOPayPct = .;
+215        if questionnaire = 3 then FI_OOPayPct = FI_OOPPay/(SV_ExamTreatTimes + SV_PttTreat13)*100;
+216        if questionnaire in (1, 2, 6) then FI_OOPayPct = FI_OOPPay/SV_Inpatient13*100;
+217        if questionnaire = 7 then FI_OOPayPct = FI_OOPPay/SV_CareTreatFact13*100;run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      2 at 216:59   2 at 216:74
+
+NOTE: There were 24 observations read from the data set WORK.DATA0511.
+NOTE: The data set WORK.DATA0511 has 24 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+218        proc means data=data0511 n mean min p25 median p75 max;
+219        class facilitylevel;var FI_OOPayPct;run;
+NOTE: There were 24 observations read from the data set WORK.DATA0511.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+220        proc means data=data0511 n mean min p25 median p75 max;
+221        var FI_OOPayPct;run;
+NOTE: There were 24 observations read from the data set WORK.DATA0511.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+222
+223        proc freq data=data0511;
+224        table
+225        facilitylevel*SV_RestrainP
+226        ;run;
+NOTE: There were 24 observations read from the data set WORK.DATA0511.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+227
+228        *Mobile mental health clinic team;

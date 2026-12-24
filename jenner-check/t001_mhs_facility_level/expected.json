@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-24T17:57:33.634133Z",
+  "_captured_run_id": "r_d8f815ade35044b29fd00ab54d9c3641",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.DATA0511 has 24 observations and 15 variables.",
+    "NOTE: The data set WORK.DATA0511 has 24 observations and 16 variables.",
+    "NOTE: PROCEDURE FORMAT used (Total process time):",
+    "NOTE: PROCEDURE FREQ used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

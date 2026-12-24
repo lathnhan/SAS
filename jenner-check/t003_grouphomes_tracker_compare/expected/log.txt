@@ -1,0 +1,123 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock of the tracker data: 40 youths with the columns this excerpt reads */
+5          data temp;
+6          input id licenselevel tfa racegrp ikint1 :date9. date_of_birth :date9.;
+7          format ikint1 date_of_birth date9.;
+8          age = (ikint1-date_of_birth)/365.25;
+9          datalines;
+50         ;
+51         run;
+
+NOTE: The data set WORK.TEMP has 40 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52         data trackertemp;set temp;run;
+
+NOTE: There were 40 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TRACKERTEMP has 40 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         proc freq data=temp;
+55         table racegrp*tfa / chisq;
+56         run;
+NOTE: There were 40 observations read from the data set WORK.TEMP.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         /*Age*/
+59         /*Which date should be used at the other end*/
+60         data trackertemp;
+61         set trackertemp;
+62         age = (ikint1-date_of_birth)/365.25;
+63         run;
+
+NOTE: There were 40 observations read from the data set WORK.TRACKERTEMP.
+NOTE: The data set WORK.TRACKERTEMP has 40 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+64
+65         proc anova data=trackertemp;
+66         class licenselevel;
+67         model age=licenselevel;
+68         means licenselevel;
+69         run;
+70
+71
+72         proc glm data=temp;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73         class licenselevel;
+74         model age=licenselevel;
+75         means licenselevel;
+76         run;
+77         quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+78
+79         /*Compare Full vs. partially*/
+80         data temp;
+81         set temp;
+82         age = (ikint1-date_of_birth)/365.25;
+83         run;
+
+NOTE: There were 40 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 40 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+84         proc ttest data=temp;
+85         class tfa;
+86         var age;
+87         run;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.13 seconds
+      
+
+88
+89         /*Compare full vs. non*/
+90         data temp;
+91         set temp;
+92         age = (ikint1-date_of_birth)/365.25;
+93         run;
+
+NOTE: There were 40 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 40 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+94         proc ttest data=temp;
+95         class tfa;
+96         var age;
+97         run;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.13 seconds
+      
+
