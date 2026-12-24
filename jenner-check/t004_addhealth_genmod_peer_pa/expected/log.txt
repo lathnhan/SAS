@@ -1,0 +1,89 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock of w1w2att2: 96 adolescents in 16 schools; physical-activity counts and their 0/1 splits at wave 1, wave 2 and for friends */
+5          data w1w2att2;
+6          input id scid iyear h1gi1y w2pa w2pa_cat w1pa_cat f_w1pa_cat f_w2pa_cat;
+7          datalines;
+104        ;
+105        run;
+
+NOTE: The data set WORK.W1W2ATT2 has 96 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106
+107        data w1w2att2;set w1w2att2;age=iyear-h1gi1y;run;
+
+NOTE: There were 96 observations read from the data set WORK.W1W2ATT2.
+NOTE: The data set WORK.W1W2ATT2 has 96 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+108        proc sort data=w1w2att2;by scid;run;
+NOTE: There were 96 observations read from the data set WORK.W1W2ATT2.
+NOTE: The data set WORK.W1W2ATT2 has 96 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+109        data w1w2att3;set w1w2att2;by scid;if first.scid then dum_scid + 1;run;
+
+NOTE: There were 96 observations read from the data set WORK.W1W2ATT2.
+NOTE: The data set WORK.W1W2ATT3 has 96 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+110        proc freq data=w1w2att3;table dum_scid;run;
+NOTE: There were 96 observations read from the data set WORK.W1W2ATT3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111        data w1w2att3 (DROP = i);
+112        set w1w2att3;
+113        array A {*} dum_scid1-dum_scid16;
+114        do i = 1 TO 16;
+115        A(i) = (dum_scid=i);
+116        end;
+117        run;
+
+NOTE: There were 96 observations read from the data set WORK.W1W2ATT3.
+NOTE: The data set WORK.W1W2ATT3 has 96 observations and 27 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+118
+119        proc freq data=w1w2att3;table dum_scid1-dum_scid16;run;
+NOTE: There were 96 observations read from the data set WORK.W1W2ATT3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120
+121        proc genmod data=w1w2att3 descending;
+122        class id f_w2pa_cat w1pa_cat f_w1pa_cat;
+123        model w2pa_cat = f_w2pa_cat w1pa_cat f_w1pa_cat/link=log type3;
+124        repeated subject=id/type=ind;
+125        run;
+NOTE: Class levels for some variables were not printed due to excessive size.
+NOTE: Algorithm converged.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was estimated by maximum likelihood.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

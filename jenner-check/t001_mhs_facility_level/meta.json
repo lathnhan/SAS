@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_mhs_facility_level",
+  "source_file": "MentalHealthSystem_analysis.sas",
+  "source_blob_sha": "ec039577f225a4151ab1b0805db61018a6a5a07c",
+  "source_commit": "feccb63de6d5b14e071377d0ed6591a5a336dab7",
+  "notes": "Facility-level recode, PROC FORMAT block, and FREQ/MEANS summaries from the mental health system survey analysis; mock 24-facility data0511 replaces the analysis library."
+}

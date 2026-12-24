@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_addhealth_s58_network_wave1",
+  "source_file": "AddHealth_data_management.sas",
+  "source_blob_sha": "04d27a4be3b92f61396493f534922bc16fcb8b84",
+  "source_commit": "feccb63de6d5b14e071377d0ed6591a5a336dab7",
+  "notes": "Wave 1 school 058 friend-nomination edge list (transpose, ego/alter merges, arc matching); mock 20-student w1 replaces the survey file."
+}
